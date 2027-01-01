@@ -95,7 +95,11 @@ final readonly class Builder
                     if ($i > 0 && $path[$i - 1] !== '/') {
                         // Check how many characters are between the last / and **
                         $lastSlash = strrpos(substr($path, 0, $i), '/');
-                        $prefixLen = $lastSlash === false ? $i : $i - $lastSlash - 1;
+                        $prefixLen = $i;
+
+                        if ($lastSlash !== false) {
+                            $prefixLen = $i - $lastSlash - 1;
+                        }
 
                         if ($prefixLen === 1) {
                             // Single char before ** (like "Z**")
